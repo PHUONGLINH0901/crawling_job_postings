@@ -99,7 +99,7 @@ def build_driver():
 # ================= MAIN =================
 def main():
     driver = build_driver()
-    ok = fail = 0
+    success = fail = 0
 
     try:
         print("🔵 Mở trang list job...")
@@ -244,7 +244,7 @@ def main():
                 )
 
                 save_job(job)
-                ok += 1
+                success += 1
                 print(f"✅ Saved: {title}")
                 sleep_human()
 
@@ -256,7 +256,7 @@ def main():
     finally:
         driver.quit()
 
-    print(f"\nDONE | OK: {ok} | FAIL: {fail}")
+    print(f"\nDONE | Success: {success} | FAIL: {fail}")
 
 
 if __name__ == "__main__":

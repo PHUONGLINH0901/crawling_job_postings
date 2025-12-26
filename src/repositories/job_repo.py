@@ -1,6 +1,7 @@
 import json
 from src.config.db_connect import get_conn
 
+
 SQL_UPSERT = """
 INSERT INTO job_postings (
   job_id, title, company_name, location, is_remote, job_type, level,
@@ -34,28 +35,70 @@ ON DUPLICATE KEY UPDATE
   text_vector=VALUES(text_vector);
 """
 
+
+def job_exists(title: str, company_name: str) -> bool:
+    """
+    Kiểm tra job đã tồn tại theo (title, company_name) hay chưa
+    """
+    conn = get_conn()
+    try:
+        cur = conn.cursor()
+        sql = """
+        SELECT 1
+        FROM job_postings
+        WHERE title = %s AND company_name = %s
+        LIMIT 1
+        """
+        cur.execute(sql, (title, company_name))
+        return cur.fetchone() is not None
+    finally:
+        cur.close()
+        conn.close()
+
+
 def save_job(job_model) -> None:
     """
-    Lưu 1 JobPosting (Pydantic model) vào MySQL.
-    job_model: JobPosting
+    Lưu 1 JobPosting vào MySQL.
+    Nếu (title, company_name) đã tồn tại -> BỎ QUA
     """
     d = job_model.model_dump()
 
-    # Enum -> string
-    # job_type là Enum JobType
-    d["job_type"] = d["job_type"].value if hasattr(d["job_type"], "value") else str(d["job_type"])
-    # level có thể None
+    title = d.get("title")
+    company_name = d.get("company_name")
+
+    # ===== SKIP NẾU ĐÃ TỒN TẠI =====
+    if title and company_name and job_exists(title, company_name):
+        print(f"⏭️ Skip (exists): {title} @ {company_name}")
+        return
+
+    # ===== ENUM -> STRING =====
+    d["job_type"] = (
+        d["job_type"].value
+        if hasattr(d["job_type"], "value")
+        else str(d["job_type"])
+    )
+
     if d.get("level") is not None:
-        d["level"] = d["level"].value if hasattr(d["level"], "value") else str(d["level"])
+        d["level"] = (
+            d["level"].value
+            if hasattr(d["level"], "value")
+            else str(d["level"])
+        )
 
-    # JSON fields
-    d["requirements"] = json.dumps(d["requirements"], ensure_ascii=False)
-    d["benefits"] = json.dumps(d.get("benefits", []), ensure_ascii=False)
+    # ===== JSON FIELDS =====
+    d["requirements"] = json.dumps(
+        d["requirements"], ensure_ascii=False
+    )
+    d["benefits"] = json.dumps(
+        d.get("benefits", []), ensure_ascii=False
+    )
 
-    # text_vector optional
     if d.get("text_vector") is not None:
-        d["text_vector"] = json.dumps(d["text_vector"], ensure_ascii=False)
+        d["text_vector"] = json.dumps(
+            d["text_vector"], ensure_ascii=False
+        )
 
+    # ===== INSERT / UPDATE =====
     conn = get_conn()
     try:
         cur = conn.cursor()
