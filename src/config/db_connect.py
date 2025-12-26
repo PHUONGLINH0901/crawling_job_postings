@@ -1,37 +1,40 @@
 import os
 from dotenv import load_dotenv
 import mysql.connector
+from mysql.connector import Error
 
-load_dotenv()  
+load_dotenv()
 
+def get_db_config() -> dict:
+    host = os.getenv("MYSQL_HOST", "localhost")
+    port = int(os.getenv("MYSQL_PORT", "3306"))
+    user = os.getenv("MYSQL_USER", "root")
+    password = os.getenv("MYSQL_PASS", "")
+    database = os.getenv("MYSQL_DB", "")
 
-MYSQL_HOST = os.getenv("MYSQL_HOST", "localhost")
-MYSQL_PORT = int(os.getenv("MYSQL_PORT", "3306"))         
-MYSQL_USER = os.getenv("MYSQL_USER", "root")
-MYSQL_PASS = os.getenv("MYSQL_PASS", "")
-MYSQL_DB   = os.getenv("MYSQL_DB", "")
+    if not database:
+        raise ValueError("Missing MYSQL_DB in .env")
 
-if not MYSQL_DB:
-    raise ValueError("Missing MYSQL_DB in .env")
+    return {
+        "host": host,
+        "port": port,
+        "user": user,
+        "password": password,
+        "database": database,
+    }
 
-try:
-    conn = mysql.connector.connect(
-        host=MYSQL_HOST,
-        port=MYSQL_PORT,
-        user=MYSQL_USER,
-        password=MYSQL_PASS,
-        database=MYSQL_DB,
-    )
+def get_conn():
+    
+    try:
+        conn = mysql.connector.connect(**get_db_config())
+        if not conn.is_connected():
+            raise RuntimeError("MySQL connection created but not connected")
+        return conn
 
-    print("connecting mysql successfully")
-    cur = conn.cursor()
+    except Error as e:
+        # MySQL-specific error
+        raise RuntimeError(f"Failed to connect to MySQL: {e}") from e
 
-    cur.execute("SELECT DATABASE();")
-    print("Database:", cur.fetchone()[0])
-
-    cur.close()
-    conn.close()
-
-except mysql.connector.Error as e:
-    print("connecting mysql unsuccessfully")
-    print("error:", e)
+    except Exception as e:
+        # Other errors (env, type, ...)
+        raise RuntimeError(f"Unexpected DB error: {e}") from e
