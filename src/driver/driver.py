@@ -21,3 +21,4 @@ def build_driver():
     )
     driver.set_page_load_timeout(PAGE_LOAD_TIMEOUT)
     return driver
+

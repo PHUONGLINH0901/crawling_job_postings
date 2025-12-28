@@ -1,11 +1,10 @@
 from enum import Enum
 from typing import List, Optional
-from pydantic import BaseModel, Field
 from datetime import datetime
-from typing import List, Optional
+from pydantic import BaseModel, Field
 
 
-
+# ================= ENUMS =================
 class JobLevel(str, Enum):
     INTERN = "intern"
     FRESHER = "fresher"
@@ -24,10 +23,8 @@ class JobType(str, Enum):
     HYBRID = "hybrid"
 
 
-
+# ================= REQUIREMENTS (JSON) =================
 class JobRequirements(BaseModel):
-   
-
     required_skills: List[str] = Field(default_factory=list)
     preferred_skills: List[str] = Field(default_factory=list)
 
@@ -38,45 +35,50 @@ class JobRequirements(BaseModel):
     certifications: List[str] = Field(default_factory=list)
 
 
+# ================= MAIN MODEL =================
 class JobPosting(BaseModel):
 
-    # === IDENTIFICATION ===
+    # ===== IDENTIFICATION =====
     job_id: str
 
-    # === BASIC INFO ===
+    # ===== BASIC INFO =====
     title: str
     company_name: str
 
-    # === LOCATION ===
+    # ===== LOCATION =====
     location: Optional[str] = None
     is_remote: bool = False
 
-    # === JOB TYPE ===
+    # ===== JOB INFO =====
     job_type: JobType
+
+    # 🔥 NEW FIELDS (MATCH DB)
+    position: Optional[str] = None          # VD: Backend Developer
+    job_domain: List[str] = Field(default_factory=list)
+
     level: Optional[JobLevel] = None
 
-    # === CONTENT ===
+    # ===== CONTENT =====
     description: str
     requirements_text: str
 
-    # === EXTRACTED REQUIREMENTS ===
+    # ===== REQUIREMENTS (JSON) =====
     requirements: JobRequirements
 
-    # === SALARY ===
-    salary_min: Optional[float] = None
-    salary_max: Optional[float] = None
+    # ===== SALARY =====
+    salary_min: Optional[int] = None
+    salary_max: Optional[int] = None
     salary_currency: str = "VND"
     salary_text: Optional[str] = None
 
-    # === BENEFITS ===
+    # ===== BENEFITS (JSON) =====
     benefits: List[str] = Field(default_factory=list)
 
-    # === METADATA ===
+    # ===== METADATA =====
     source: str
     source_url: Optional[str] = None
     posted_date: Optional[datetime] = None
     crawled_at: datetime
 
-    # === COMPUTED ===
+    # ===== VECTOR / ML =====
     text_vector: Optional[List[float]] = None
-

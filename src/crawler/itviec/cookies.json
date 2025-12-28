@@ -1,0 +1,53 @@
+[
+    {
+        "domain": "itviec.com",
+        "expirationDate": 1769270699.205782,
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "viewed_jobs",
+        "path": "/",
+        "sameSite": "lax",
+        "secure": true,
+        "session": false,
+        "storeId": null,
+        "value": "AnlCKsIBayiiQLjPOOqzO%2FgQp6jUHKh4NWKLlAWqa1KkFPx4gK7sk5mIxevEz3GTEqsCQp1bXm3%2BzIjfvySkVf2NBdlkww04ahVa6K85s1HopDLE7mhrSGT3feHLqU5bNtaLkxGxh0mRAB3%2FXCP8p6ho3dOXArGdQzQX3v8yaTumWRGKH9nd53YQxVi86C6aYeoGpsxfFUGkN%2BzEJsTqbe89eOE%2FbmyQDJy%2FTLNmqBgSxNuV0Gcb6mX6FEqy5zVdzr05v5TYVOMY9N15X%2FgOUF6%2F0Pv8eOgzpbGlcaqqkNdZrlLBGF7ysMrPHhOoFI3%2FCoycgIdUiGxuocVDNg22cqYKUsvn%2FdF4NAdR1KsGnLfzSkgUr8s9Vo%2FvYD2plyK9YONixb5ANirqVXRvGx6yX187CX%2B%2F0v2nae7DMdoJ%2BUnEvnroojhbyb%2FEPhJlmrNJl4jN4nig65fxO3%2Bn%2BCba8AaxYeu8SOsIZ8enLAtX0QsMt6sN76pcn28cBtpXYaTVBn3d6zan%2Bs23qeM70tzWcJd0WatSyWcWCXdiLE%2BOa0RqX7kJVdvQq6csA8jPxMMd9BMaOMgGI6jToobQFwfH1Q9ji5Ny4WMjiw%3D%3D--SAEjtutkmwhiBgsU--3vM8N8FF4lUKoNNbEzukkA%3D%3D"
+    },
+    {
+        "domain": "itviec.com",
+        "expirationDate": 1767284005.807312,
+        "hostOnly": true,
+        "httpOnly": true,
+        "name": "auth_token",
+        "path": "/",
+        "sameSite": "lax",
+        "secure": true,
+        "session": false,
+        "storeId": null,
+        "value": "tMHZddwURcVkcj0WKaTIRFnF0%2BL74pgKlSeln8odu6T9vGjWakvQ8%2FS8PiWoYSpN0%2Fm5BbzI0RpuAKryaQ2f9UjHnaLfzlsHAimpI8skkl7zmKAKnEibAsbP1jr2NeRFopunSVJUm8r%2FI5j%2FPJnSZt34M%2Bn%2FlhFSgld17g%2B52A9twlH9MtDv4PdcpjVTuJzp5tyfdIIk8D1J3MoYqVP86etGZ79E5cqRvfRcNWShbY61lE2l4MgfRuFjnGrO4qbm%2F7VsVrlnws15MMnwJXrmn%2BtTYjQp55h4hL140w%2F5ipOCInUMkB6MiMoikcfMwmPcmi2YJzLvVdeaKpOzx2%2B6RZaJyRM%3D--TyUPVWfGzuRSOH11--4AYJ8it%2FJVr%2F91aayN9AFQ%3D%3D"
+    },
+    {
+        "domain": "itviec.com",
+        "expirationDate": 1766969503.851165,
+        "hostOnly": true,
+        "httpOnly": true,
+        "name": "_ITViec_session",
+        "path": "/",
+        "sameSite": "lax",
+        "secure": true,
+        "session": false,
+        "storeId": null,
+        "value": "SI1gMHzTXW%2F0Q3acp%2BZM6hwJ85F89uuKzCPcFZNUWSHHSmB6TRd5HN%2Fz05vJLcKWCAWcBrnTLnLQMUoLSQikcnor%2Bn2fovRFwpx6COODua%2BFB5kzOdl0bYwQjkD89QTM9cxdbzVNiw1I%2BCqHhgkjCWofCv8LqjkmoKBrX%2FCXhiv8yd%2FOdO5KQTBvVOARAmAvZ5%2F9bhU%2B047vfg9bRFW6xrEKTp0uJghuLckRgfIKeBZ4N7Xx82gmdQj2jg9WUWxJWq1lglq7T6zaYcYZzUg3f%2BWqiv%2FO5iiOPc844gYOODbK1xOyHkCM9DYMCxz9TkGxIICqV7vDl08%2BTs7jGWuGXeqiKBvIzr3zM6%2FLCbEqBSOLxDUfMefEzhwJk5if6cqWJuBak9OK31OhGpTxW4th9AJz8j577lp74pT5KgJ%2BIjkjFP62oVRUsMKyoa40%2B%2BfaOHHlUBD5ThaOOVZpRzVga7Hadnu0y0r8zTom2NLfeKvuIpMsLPQ1JLByNrGiC9ZSPkHHQj4nJOrHIGONINAImAN%2BIkXiRal2GPmbMBYr8ULqfYd7ufk6fFzzIRN%2B8zNDdC0H7l1tz8cfqUUbcqSIDnypdv18XmNdlzdbn6Ii0q6117gFF8G93gkNSTgRrx75OA5i4T370nPx3wr3iFwbPpr%2Ftcv4%2Fwfn7ElgHb5DcdfSZIfLDy5YM6FCmYtu--FblYBFIG%2BR01poYD--8pnGXIQiRRhe188g9ubjrA%3D%3D"
+    },
+    {
+        "domain": "itviec.com",
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "device_id",
+        "path": "/",
+        "sameSite": "lax",
+        "secure": true,
+        "session": true,
+        "storeId": null,
+        "value": "eyJfcmFpbHMiOnsibWVzc2FnZSI6IklqRTNNVFF4TmpBMExXRTJabUV0TkdOa055MWhNall6TFdJeE1qTmhaakl6WXpNMU9DST0iLCJleHAiOm51bGwsInB1ciI6ImNvb2tpZS5kZXZpY2VfaWQifX0%3D--a9a2d0d032972440bc3b193283a4c62c5b79c15a"
+    }
+]
